@@ -59,8 +59,8 @@
     const SCAN_SIZE = 200, STEP = 10, MIN_RED = 3;
     const INTERVAL_MS = 100, SHOW_MS = 3000, COOLDOWN_MS = 1000;
     // RGB値は0～255。直前のUnity版（R>0.55, 差>0.15）と同等。
-    const RED_MIN = Math.round(0.55 * 255);
-    const RED_DIFF = Math.round(0.15 * 255);
+    const RED_MIN = Math.round(0.75 * 255);
+    const RED_DIFF = Math.round(0.25 * 255);
     let stream = null, scanTimer = null, locked = false, imageURL = null;
     const setStatus = text => { status.textContent = text; };
     img.addEventListener('load', () => overlay.classList.add('has-image'));
