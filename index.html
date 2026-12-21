@@ -111,10 +111,11 @@ if (isRed) {
     if (hits >= MIN_RED) {
         showBeetle();
         return;
-    }
-}
+        }
       }
-    }catch(error){message('解析エラー：'+error.name);if(loop)clearInterval(loop);loop=null}
+    }
+      }
+    }catch(error){message('解析エラー：'+error.name);if(loop)clearInterval(loop);loop=null;}
   }
 
   async function startCamera(){
