@@ -98,8 +98,21 @@ body.ui-hidden #panel,body.ui-hidden #aim{display:none}
       for(let y=0;y<SCAN_SIZE;y+=STEP){
         for(let x=0;x<SCAN_SIZE;x+=STEP){
           const i=(y*SCAN_SIZE+x)*4, r=pixels[i],g=pixels[i+1],b=pixels[i+2];
-          if(r>RED_MIN && r>g+RED_DIFF && r>b+RED_DIFF && ++hits>=MIN_RED){showBeetle();return}
-        }
+          const isRed =
+    r > RED_MIN &&
+    r > g * 1.8 &&
+    r > b * 1.8 &&
+    g < 130 &&
+    b < 130;
+
+if (isRed) {
+    hits++;
+
+    if (hits >= MIN_RED) {
+        showBeetle();
+        return;
+    }
+}
       }
     }catch(error){message('解析エラー：'+error.name);if(loop)clearInterval(loop);loop=null}
   }
